@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+sqlalchemy
+asyncpg
+psycopg2-binary
+alembic
+geoalchemy2
+celery
+redis
+python-socketio
+python-multipart
+scikit-learn
+pydantic
+pydantic-settings
