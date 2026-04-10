@@ -4,7 +4,10 @@
   "description": "SevaPulse Civic Platform Monorepo",
   "scripts": {
     "dev": "docker-compose up --build",
+    "dev:native": "concurrently \"npm run dev --prefix frontend\" \"cd backend && uvicorn main:app --reload\"",
     "stop": "docker-compose down",
+    "frontend:install": "npm install --prefix frontend",
+    "backend:install": "cd backend && python -m venv venv && .\\venv\\Scripts\\activate && pip install -r requirements.txt",
     "frontend:dev": "npm run dev --prefix frontend",
     "backend:dev": "cd backend && uvicorn main:app --reload",
     "db:up": "docker-compose up -d db redis",
@@ -17,5 +20,8 @@
     "nextjs"
   ],
   "author": "Sarthak Tomar",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
 }
