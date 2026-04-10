@@ -1,0 +1,21 @@
+{
+  "name": "sevapulse-monorepo",
+  "version": "1.0.0",
+  "description": "SevaPulse Civic Platform Monorepo",
+  "scripts": {
+    "dev": "docker-compose up --build",
+    "stop": "docker-compose down",
+    "frontend:dev": "npm run dev --prefix frontend",
+    "backend:dev": "cd backend && uvicorn main:app --reload",
+    "db:up": "docker-compose up -d db redis",
+    "lint": "npm run lint --prefix frontend && cd backend && flake8 ."
+  },
+  "keywords": [
+    "civic",
+    "ai",
+    "fastapi",
+    "nextjs"
+  ],
+  "author": "Sarthak Tomar",
+  "license": "MIT"
+}
