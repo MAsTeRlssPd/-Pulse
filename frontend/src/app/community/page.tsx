@@ -16,7 +16,7 @@ export default function CommunityPage() {
   const [confettiId, setConfettiId] = useState<string | null>(null);
   const [notification, setNotification] = useState<{ title: string; desc: string } | null>(null);
   const [viewDoc, setViewDoc] = useState<string | null>(null);
-  
+
   // Simulation Clock: 1 real min = 1 simulation day
   const [elapsedDays, setElapsedDays] = useState(0);
   const startTimeRef = useRef<number | null>(null);
@@ -92,7 +92,7 @@ export default function CommunityPage() {
   const resolvedComplaints = complaints.filter(c => c.status === "Resolved");
 
   return (
-    <div className="min-h-screen bg-black text-white p-6 md:p-12 relative overflow-hidden selection:bg-indigo-500/30">
+    <div className="min-h-screen text-slate-900 p-6 md:p-12 relative overflow-hidden selection:bg-indigo-200">
       <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-purple-600/15 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-indigo-600/15 blur-[120px] pointer-events-none" />
 
@@ -122,7 +122,7 @@ export default function CommunityPage() {
               }}
               transition={{ duration: 2, delay: Math.random() * 0.5 }}
             >
-              {[ "🎊", "⭐", "🌟", "✨", "🎉", "💚"][i % 6]}
+              {["🎊", "⭐", "🌟", "✨", "🎉", "💚"][i % 6]}
             </motion.div>
           ))}
         </div>
@@ -134,11 +134,11 @@ export default function CommunityPage() {
           Home
         </Link>
         <div className="flex items-center gap-6">
-          <div className="hidden md:flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs shadow-inner">
-            <Clock size={16} className="text-amber-400 animate-pulse" />
+          <div className="hidden md:flex items-center gap-3 px-4 py-2 rounded-2xl bg-white border border-slate-200 text-xs shadow-sm">
+            <Clock size={16} className="text-amber-500 animate-pulse" />
             <div className="flex flex-col">
-              <span className="text-gray-500 font-mono text-[8px] tracking-widest text-white/40">SIMULATION TIME</span>
-              <span className="font-bold text-amber-200">Day {elapsedDays + 1}</span>
+              <span className="text-slate-800 font-mono text-[8px] tracking-widest leading-tight">SIMULATION TIME</span>
+              <span className="font-bold text-amber-600 leading-tight">Day {elapsedDays + 1}</span>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -190,7 +190,7 @@ export default function CommunityPage() {
               className="relative max-w-4xl w-full bg-white rounded-xl overflow-hidden shadow-2xl shadow-indigo-500/20"
               onClick={e => e.stopPropagation()}
             >
-              <button 
+              <button
                 onClick={() => setViewDoc(null)}
                 className="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-colors z-10"
               >
@@ -206,24 +206,24 @@ export default function CommunityPage() {
 
       <div className="max-w-3xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-sm mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 border border-purple-200 text-purple-600 text-sm mb-6 shadow-sm">
             <Users size={16} />
             {t("comm.badge")}
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
+          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-slate-900">
             {t("comm.title")}
           </h1>
-          <p className="text-gray-400 text-lg max-w-xl mx-auto">
+          <p className="text-slate-800 text-lg max-w-xl mx-auto">
             {t("comm.desc")}
           </p>
         </motion.div>
 
         {/* OPEN ISSUES */}
         {openComplaints.length === 0 ? (
-          <div className="glass p-12 rounded-3xl text-center mb-12">
+          <div className="glass p-12 rounded-3xl text-center mb-12 border-slate-200 shadow-sm">
             <CheckCircle size={48} className="text-green-500 mx-auto mb-4" />
-            <h3 className="text-xl font-bold mb-2">{t("comm.all_clear")}</h3>
-            <p className="text-gray-400">{t("comm.no_issues")}</p>
+            <h3 className="text-xl font-bold mb-2 text-slate-900">{t("comm.all_clear")}</h3>
+            <p className="text-slate-800">{t("comm.no_issues")}</p>
           </div>
         ) : (
           <div className="space-y-6 mb-16">
@@ -237,45 +237,44 @@ export default function CommunityPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08 }}
-                  className="glass p-6 rounded-3xl border border-white/10 hover:border-white/20 transition-all"
+                  className="glass p-6 rounded-3xl border border-slate-200 hover:border-slate-300 shadow-sm transition-all bg-white"
                 >
                   <div className="flex flex-col md:flex-row md:items-center gap-6">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-3">
-                        <span className="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2 py-1 rounded">{item.id}</span>
-                        <span className="text-xs font-medium bg-white/10 px-2 py-1 rounded">{item.category}</span>
+                        <span className="text-xs font-mono text-indigo-700 bg-indigo-50 px-2 py-1 rounded">{item.id}</span>
+                        <span className="text-xs font-medium bg-slate-100 text-slate-800 px-2 py-1 rounded">{item.category}</span>
                       </div>
-                      <p className="text-gray-200 font-medium mb-2">"{item.description}"</p>
-                      <p className="text-xs text-gray-500 flex items-center gap-1">
-                        <MapPin size={12} /> {item.location} • <Clock size={12} className="ml-1" /> Open for {currentTotalDays} day(s) 
+                      <p className="text-slate-800 font-medium mb-2">"{item.description}"</p>
+                      <p className="text-xs text-slate-800 flex items-center gap-1">
+                        <MapPin size={12} /> {item.location} • <Clock size={12} className="ml-1" /> Open for {currentTotalDays} day(s)
                       </p>
                     </div>
                     <div className="flex flex-col items-center gap-2 shrink-0">
                       <button
                         onClick={() => handleSupport(item.id)}
                         disabled={alreadySupported}
-                        className={`w-20 h-20 rounded-2xl flex flex-col items-center justify-center gap-1 transition-all border ${
-                          alreadySupported
-                            ? "bg-pink-500/20 border-pink-500/30 text-pink-400 cursor-default"
-                            : "bg-white/5 border-white/10 hover:bg-pink-500/10 hover:border-pink-500/30 hover:text-pink-400 hover:scale-110 active:scale-95"
-                        }`}
+                        className={`w-20 h-20 rounded-2xl flex flex-col items-center justify-center gap-1 transition-all border ${alreadySupported
+                            ? "bg-pink-50 border-pink-200 text-pink-600 cursor-default"
+                            : "bg-white border-slate-200 hover:bg-pink-50 hover:border-pink-200 hover:text-pink-600 shadow-sm hover:scale-110 active:scale-95"
+                          }`}
                       >
-                        <Heart size={24} className={alreadySupported ? "fill-pink-400" : ""} />
+                        <Heart size={24} className={alreadySupported ? "fill-pink-500 text-pink-500" : "text-slate-800"} />
                         <span className="text-lg font-bold">{item.supporters || 0}</span>
                       </button>
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-slate-800">
                         {alreadySupported ? t("comm.supported") : t("comm.support")}
                       </span>
                     </div>
                   </div>
-                  
-                  <div className="mt-4 pt-4 border-t border-white/5 space-y-4">
+
+                  <div className="mt-4 pt-4 border-t border-slate-100 space-y-4">
                     <div>
-                      <div className="flex justify-between text-xs text-gray-500 mb-2">
+                      <div className="flex justify-between text-xs text-slate-800 mb-2">
                         <span>{t("comm.pressure")}</span>
                         <span>{Math.min((item.supporters || 0) * 10, 100)}%</span>
                       </div>
-                      <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+                      <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
                         <motion.div
                           className="h-full bg-gradient-to-r from-pink-500 to-red-500 rounded-full"
                           initial={{ width: 0 }}
@@ -295,7 +294,7 @@ export default function CommunityPage() {
                           Protest Issue
                         </button>
                       )}
-                      
+
                       {item.isProtestActive && (
                         <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-600 text-white text-xs font-bold animate-pulse">
                           <Megaphone size={14} />
@@ -337,16 +336,16 @@ export default function CommunityPage() {
         {/* RESOLVED - CELEBRATIONS SECTION */}
         {resolvedComplaints.length > 0 && (
           <div>
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }} 
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="text-center mb-8"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm mb-4">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-100 border border-green-200 text-green-700 text-sm mb-4 shadow-sm">
                 <Sparkles size={16} />
                 {t("comm.celebrations")}
               </div>
-              <p className="text-gray-400 text-sm max-w-md mx-auto">{t("comm.celebrations_desc")}</p>
+              <p className="text-slate-800 text-sm max-w-md mx-auto">{t("comm.celebrations_desc")}</p>
             </motion.div>
 
             <div className="space-y-4">
@@ -358,22 +357,22 @@ export default function CommunityPage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.08 }}
-                    className="glass p-6 rounded-3xl border border-green-500/10 bg-green-500/5 hover:border-green-500/20 transition-all"
+                    className="glass p-6 rounded-3xl border border-green-200 bg-green-50 hover:border-green-300 shadow-sm transition-all"
                   >
                     <div className="flex flex-col md:flex-row md:items-center gap-6">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-3">
-                          <span className="text-xs font-mono text-green-400 bg-green-500/10 px-2 py-1 rounded">{item.id}</span>
-                          <span className="text-xs font-medium bg-green-500/10 text-green-400 px-2 py-1 rounded border border-green-500/20">
+                          <span className="text-xs font-mono text-green-700 bg-green-100 px-2 py-1 rounded">{item.id}</span>
+                          <span className="text-xs font-medium bg-green-100 text-green-700 px-2 py-1 rounded border border-green-200">
                             ✅ {t("comm.resolved_tag")}
                           </span>
-                          <span className="text-xs font-medium bg-white/10 px-2 py-1 rounded">{item.category}</span>
+                          <span className="text-xs font-medium bg-white text-slate-800 border border-slate-200 shadow-sm px-2 py-1 rounded">{item.category}</span>
                         </div>
-                        <p className="text-gray-300 font-medium mb-2">"{item.description}"</p>
-                        <p className="text-xs text-gray-500 flex items-center gap-1">
+                        <p className="text-slate-800 font-medium mb-2">"{item.description}"</p>
+                        <p className="text-xs text-slate-800 flex items-center gap-1">
                           <MapPin size={12} /> {item.location}
                           {item.supporters > 0 && (
-                            <span className="ml-2 text-pink-400">• ❤️ {item.supporters} {t("comm.support")}</span>
+                            <span className="ml-2 text-pink-500">• ❤️ {item.supporters} {t("comm.support")}</span>
                           )}
                         </p>
                       </div>
@@ -382,18 +381,17 @@ export default function CommunityPage() {
                         <button
                           onClick={() => handleCelebrate(item.id)}
                           disabled={alreadyCelebrated}
-                          className={`px-6 py-3 rounded-2xl flex items-center justify-center gap-3 transition-all border text-sm font-bold ${
-                            alreadyCelebrated
-                              ? "bg-green-500/20 border-green-500/30 text-green-400 cursor-default"
-                              : "bg-white/5 border-white/10 hover:bg-green-500/10 hover:border-green-500/30 hover:text-green-400 hover:scale-105 active:scale-95"
-                          }`}
+                          className={`px-6 py-3 rounded-2xl flex items-center justify-center gap-3 transition-all border text-sm font-bold shadow-sm ${alreadyCelebrated
+                              ? "bg-green-100 border-green-200 text-green-600 cursor-default"
+                              : "bg-white border-green-200 hover:bg-green-50 hover:border-green-300 hover:text-green-700 text-green-600 hover:scale-105 active:scale-95"
+                            }`}
                         >
-                          <PartyPopper size={20} className={alreadyCelebrated ? "text-green-400" : ""} />
+                          <PartyPopper size={20} className={alreadyCelebrated ? "text-green-500" : ""} />
                           {alreadyCelebrated ? t("comm.celebrated") : t("comm.celebrate_btn")}
                         </button>
                         <button
                           onClick={() => setViewDoc(item.id)}
-                          className="px-6 py-3 rounded-2xl flex items-center justify-center gap-2 transition-all border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 text-sm font-bold hover:bg-indigo-500/20 shadow-lg shadow-indigo-500/5 hover:scale-105 active:scale-95"
+                          className="px-6 py-3 rounded-2xl flex items-center justify-center gap-2 transition-all border border-indigo-200 bg-indigo-50 text-indigo-700 text-sm font-bold hover:bg-indigo-100 shadow-md shadow-indigo-500/5 hover:scale-105 active:scale-95"
                         >
                           <Eye size={18} />
                           Resolution Doc
@@ -409,12 +407,9 @@ export default function CommunityPage() {
       </div>
 
       <style jsx global>{`
-        .glass {
-          background: rgba(255, 255, 255, 0.03);
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-        }
+        /* using global .glass from globals.css */
       `}</style>
     </div>
   );
 }
+

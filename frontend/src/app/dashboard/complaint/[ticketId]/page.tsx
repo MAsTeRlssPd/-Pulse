@@ -40,7 +40,7 @@ export default function ComplaintDetail({ params }: { params: Promise<{ ticketId
                 {complaint.status}
              </span>
           </h1>
-          <p className="text-gray-400 mt-2 flex items-center gap-2"><MapPin size={16} /> {complaint.location}</p>
+          <p className="text-slate-600 mt-2 flex items-center gap-2"><MapPin size={16} /> {complaint.location}</p>
         </div>
         <div className="flex gap-3">
             {complaint.status === "Open" && (
@@ -60,16 +60,16 @@ export default function ComplaintDetail({ params }: { params: Promise<{ ticketId
                  <h3 className="font-bold text-lg mb-4 flex items-center gap-2 text-indigo-400">
                     <FileText size={20} /> Citizen Report Details
                  </h3>
-                 <p className="text-gray-300 leading-relaxed text-sm p-4 bg-white/5 rounded-xl border border-white/5">
+                 <p className="text-slate-500 leading-relaxed text-sm p-4 bg-white/5 rounded-xl border border-white/5">
                     "{complaint.description}"
                  </p>
                  <div className="flex items-center gap-6 mt-6 pt-6 border-t border-white/10">
                     <div className="flex flex-col">
-                       <span className="text-xs text-gray-500">CATEGORY</span>
+                       <span className="text-xs text-slate-700">CATEGORY</span>
                        <span className="font-bold">{complaint.category}</span>
                     </div>
                     <div className="flex flex-col">
-                       <span className="text-xs text-gray-500">WAIT TIME</span>
+                       <span className="text-xs text-slate-700">WAIT TIME</span>
                        <span className="font-bold text-orange-400">{complaint.timeOpen}</span>
                     </div>
                  </div>
@@ -86,7 +86,7 @@ export default function ComplaintDetail({ params }: { params: Promise<{ ticketId
                         <div>
                            <div className="flex justify-between items-center mb-1">
                                <p className="font-bold text-sm">System Trigger</p>
-                               <span className="text-xs text-gray-500">Upon Filing</span>
+                               <span className="text-xs text-slate-700">Upon Filing</span>
                            </div>
                            <p className="text-xs text-green-400 font-mono mb-2">Outcome: Logged directly into War Room</p>
                         </div>

@@ -50,60 +50,29 @@ async def dispute_complaint(ticket_id: str):
 
 @router.get("/clusters")
 async def get_clusters():
-    # Return mock geojson
+    from db_service import clusters_collection
+    cursor = clusters_collection.find({})
+    clusters = await cursor.to_list(length=1000)
+    features = []
+    # Mock some data or build GeoJSON
     return {
         "type": "FeatureCollection",
-        "features": [
-            {
-                "type": "Feature",
-                "geometry": {
-                    "type": "Point",
-                    "coordinates": [72.8777, 19.0760]
-                },
-                "properties": {
-                    "id": "c1",
-                    "category": "Garbage",
-                    "severity": 4,
-                    "count": 6
-                }
-            }
-        ]
-    }
-
-@router.get("/analytics/summary")
-async def get_analytics_summary(ward: Optional[str] = None, days: int = 30):
-    return {
-        "categories": [
-            {"name": "Garbage", "value": 120},
-            {"name": "Water", "value": 85},
-            {"name": "Road", "value": 60},
-        ],
-        "resolution_trend": [
-            {"date": "2024-04-01", "time": 24},
-            {"date": "2024-04-15", "time": 20},
-            {"date": "2024-05-01", "time": 18},
-        ],
-        "avg_resolution_time_hrs": 18.5,
-        "sla_breach_rate": 0.05
+        "features": features
     }
 
 @router.get("/dashboard/queue")
 async def get_queue():
-    return [
-        {
-            "ticket_id": "SP-20240501-A1B2",
-            "category": "Garbage",
-            "cluster_size": 6,
-            "severity": 4,
-            "hours_open": 5.2,
-            "score": 124.8
-        },
-        {
-            "ticket_id": "SP-20240501-A1B3",
-            "category": "Water",
-            "cluster_size": 3,
-            "severity": 5,
-            "hours_open": 3.0,
-            "score": 45.0
-        }
-    ]
+    from db_service import get_all_reports
+    reports = await get_all_reports()
+    formatted = []
+    for r in reports:
+        formatted.append({
+            "ticket_id": r["id"],
+            "category": r["category"],
+            "cluster_size": 1,
+            "severity": 3,
+            "hours_open": 0,
+            "score": 50,
+            "description": r["description"]
+        })
+    return formatted

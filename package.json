@@ -1,6 +1,10 @@
 {
   "name": "sevapulse-monorepo",
   "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
   "description": "SevaPulse Civic Platform Monorepo",
   "scripts": {
     "dev": "docker-compose up --build",
@@ -22,6 +26,12 @@
   "author": "Sarthak Tomar",
   "license": "MIT",
   "devDependencies": {
-    "concurrently": "^9.2.1"
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.4.10",
+    "lucide-react": "^0.479.0",
+    "tailwind-merge": "^3.0.2"
   }
 }

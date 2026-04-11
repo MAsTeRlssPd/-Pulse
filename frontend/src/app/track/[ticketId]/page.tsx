@@ -59,7 +59,7 @@ export default function TrackPage({ params }: { params: Promise<{ ticketId: stri
         {/* Left Col - Details */}
         <div className="flex-1 space-y-6">
           <div className="glass p-8 rounded-3xl">
-            <p className="text-sm text-gray-400 font-mono tracking-wider mb-2">TICKET ID</p>
+            <p className="text-sm text-slate-600 font-mono tracking-wider mb-2">TICKET ID</p>
             <h1 className="text-3xl font-bold mb-4">{ticketId}</h1>
             
             <div className="flex items-center gap-3 mt-6">
@@ -77,15 +77,15 @@ export default function TrackPage({ params }: { params: Promise<{ ticketId: stri
                 {timeline.map((item, i) => (
                   <motion.div initial={{opacity:0, y:10}} animate={{opacity:1, y:0}} transition={{delay:i*0.1}} key={i} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
                     <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-black z-10 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-                      {item.done ? <span className="text-indigo-500">{item.icon}</span> : <Clock className="text-gray-500"/>}
+                      {item.done ? <span className="text-indigo-500">{item.icon}</span> : <Clock className="text-slate-700"/>}
                     </div>
                     <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass p-4 rounded-xl border border-white/10">
                        {/* Highlighting active or done steps nicely */}
                       <div className="flex justify-between items-center mb-1 text-sm font-bold">
-                         <span className={item.done ? "text-white" : "text-gray-500"}>{item.title}</span>
-                         <span className="text-xs text-gray-500 font-mono">{item.done ? item.date : "Pending"}</span>
+                         <span className={item.done ? "text-white" : "text-slate-700"}>{item.title}</span>
+                         <span className="text-xs text-slate-700 font-mono">{item.done ? item.date : "Pending"}</span>
                       </div>
-                      <p className={`text-sm mt-2 ${item.done ? 'text-gray-400' : 'text-gray-600'}`}>{item.desc}</p>
+                      <p className={`text-sm mt-2 ${item.done ? 'text-slate-600' : 'text-slate-800'}`}>{item.desc}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -108,7 +108,7 @@ export default function TrackPage({ params }: { params: Promise<{ ticketId: stri
             <h4 className="font-semibold flex items-center gap-2 mb-4 text-indigo-400">
               <Shield size={18} /> Component Details
             </h4>
-            <p className="text-sm text-gray-400 mb-4 italic">
+            <p className="text-sm text-slate-600 mb-4 italic">
               "{complaint.description}"
             </p>
           </div>
@@ -119,7 +119,7 @@ export default function TrackPage({ params }: { params: Promise<{ ticketId: stri
               <h4 className="font-bold mb-2 flex items-center gap-2 text-purple-400">
                 <Heart size={18} /> Community Support
               </h4>
-              <p className="text-sm text-gray-400 mb-4">
+              <p className="text-sm text-slate-600 mb-4">
                 {(complaint.supporters || 0)} people are backing this issue. Add your support to increase pressure on authorities.
               </p>
               <button
@@ -134,7 +134,7 @@ export default function TrackPage({ params }: { params: Promise<{ ticketId: stri
               >
                 <Heart size={16} /> Support This Issue ({complaint.supporters || 0})
               </button>
-              <Link href="/community" className="w-full mt-3 py-3 px-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 text-gray-300">
+              <Link href="/community" className="w-full mt-3 py-3 px-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 text-slate-500">
                 <Users size={16} /> View All Community Issues
               </Link>
             </div>
@@ -143,7 +143,7 @@ export default function TrackPage({ params }: { params: Promise<{ ticketId: stri
           {status === "Resolved" && !isDisputed && (
             <div className="glass p-6 rounded-3xl border-red-500/20 bg-red-500/5">
               <h4 className="font-bold mb-2">Not resolved?</h4>
-              <p className="text-sm text-gray-400 mb-4">If the issue is still present despite being marked resolved, you can dispute it.</p>
+              <p className="text-sm text-slate-600 mb-4">If the issue is still present despite being marked resolved, you can dispute it.</p>
               <button onClick={handleDispute} className="w-full py-3 px-4 bg-white/10 hover:bg-red-500/20 hover:text-red-400 border border-white/10 hover:border-red-500/20 rounded-xl text-sm font-bold transition-all">
                 Dispute Resolution
               </button>
