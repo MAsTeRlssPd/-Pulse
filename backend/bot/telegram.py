@@ -6,7 +6,7 @@ from aiogram.fsm.state import State, StatesGroup
 import uuid
 from datetime import datetime
 
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "8376250593:AAEBpB6zo-wSyfYdTR3vk1vROMm-nMZZM5M")
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "")
 WEBHOOK_URL = os.getenv("WEBHOOK_URL", "https://your-ngrok-url.app/api/telegram/webhook")
 
 bot = Bot(token=TELEGRAM_TOKEN)
